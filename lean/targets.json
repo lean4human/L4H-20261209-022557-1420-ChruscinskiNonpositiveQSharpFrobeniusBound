@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-022557-1420-ChruscinskiNonpositiveQSharpFrobeniusBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the following assertion of Conjecture 2 true? For every integer $n\\ge 2$ and every real $q\\le 0$, set\n\n$$\n\\begin{aligned}\ng(n)&=\\frac{n^2-3n+3}{n(n-1)},\\\\\nC(n,q)&=\\max\\{g(n)(1-q)^2,\\ 1+q^2\\}.\n\\end{aligned}\n$$\n\nFor all $A,B\\in M_n(\\mathbb C)$ with $\\operatorname{tr} A=0$ or $\\operatorname{tr} B=0$, one has\n\n$$\n\\|[A,B]_q\\|_F^2\\le C(n,q)\\|A\\|_F^2\\|B\\|_F^2.\n$$\n\nThe bound is sharp for every such $n,q$, meaning that its coefficient is the supremum of $\\|[A,B]_q\\|_F^2/(\\|A\\|_F^2\\|B\\|_F^2)$ over the admissible pairs with $A\\ne 0$ and $B\\ne 0$. Equivalently, there is such a pair attaining equality for each $n,q$, since the ratio is continuous on the compact domain of admissible unit-norm pairs.",
+          "title": "Chruściński–Kimura–Ohno–Singal Conjecture 2 on the sharp Frobenius bound for q ≤ 0",
+          "value": "The conjecture proposes an optimal product-norm estimate for deformed commutators under the vanishing of at least one trace. Its dimension-dependent coefficient includes the anticommutator case $q=-1$."
+        },
+        "zh": {
+          "statement": "猜想 2 的下述断言是否成立？对每个整数 $n\\ge 2$ 及每个实数 $q\\le 0$，令\n\n$$\n\\begin{aligned}\ng(n)&=\\frac{n^2-3n+3}{n(n-1)},\\\\\nC(n,q)&=\\max\\{g(n)(1-q)^2,\\ 1+q^2\\}.\n\\end{aligned}\n$$\n\n对所有满足 $\\operatorname{tr} A=0$ 或 $\\operatorname{tr} B=0$ 的 $A,B\\in M_n(\\mathbb C)$，都有\n\n$$\n\\|[A,B]_q\\|_F^2\\le C(n,q)\\|A\\|_F^2\\|B\\|_F^2.\n$$\n\n对每组这样的 $n,q$，此界都是最优的，即系数等于比值 $\\|[A,B]_q\\|_F^2/(\\|A\\|_F^2\\|B\\|_F^2)$ 在满足迹条件且 $A\\ne 0$、$B\\ne 0$ 的矩阵对上的上确界。由于该比值在满足迹条件的单位范数矩阵对构成的紧集上连续，最优性等价于每组 $n,q$ 都有这样的矩阵对取到等号。",
+          "title": "Chruściński 等人关于非正 q 的变形交换子最优 Frobenius 界的猜想 2",
+          "value": "这条猜想给出了至少一个矩阵的迹为零时，变形交换子相对于两矩阵 Frobenius 范数乘积的候选最优估计。该系数依赖矩阵维数，并涵盖 $q=-1$ 的反交换子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dariusz Chruściński",
+          "Gen Kimura",
+          "Hiromichi Ohno",
+          "Tanmay Singal"
+        ],
+        "locator": "arXiv:2202.11520v2, §3, p. 13, Conjecture 2, equations (24) and (26). The commutator and sharpness convention are in §1, p. 2, equations (2)–(4).",
+        "path": "README.md",
+        "prior_credit": "The four original authors prove the sharp coefficient for n = 2 for every real q in Proposition 3 and give the diagonal family attaining the first term of the proposed maximum in equations (23)–(24). The example in Proposition 1 has a traceless second matrix and attains the second term by direct evaluation for q ≤ 0. TrureTuring formalizes an exact n = 3, q = −1 counterexample to the universal upper bound in QDeformedCommutatorNegativeQRefutation.result at the cited revision.",
+        "revision": "d0cadb6e586c6fecfc129effd54a9142db816260",
+        "sha256": "49565ff36166020d36f1ad16264a0f55db253eaf009663a632c58f13aca6523c"
+      },
+      "state": "preparing",
+      "target_digest": "620ecff68e809fc412b4dc4d87047c360e9940b6930a088b76dff1935da89d9d"
+    }
+  }
 }
