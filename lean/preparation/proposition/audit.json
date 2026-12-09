@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2 and n = 3 the proposed coefficient is 1 + q². At q = 0 it is 1.",
+      "clause": "dimension-and-parameter",
+      "conclusion": "Both the universal inequality and the equality witness apply for each admissible n and q.",
+      "definitions": "Natural n counts rows and columns. Equation (24) defines g(n) on the relevant sizes n ≥ 2.",
+      "dependencies": "Lean natural-number order and real-number order express the premises.",
+      "hypotheses": "The only parameter premises are 2 ≤ n and q ≤ 0.",
+      "nonvacuity": "Every n ≥ 2 admits nonzero traceless matrices.",
+      "quantifiers": "Every dimension n ≥ 2 and every nonpositive real q are covered, including q = 0.",
+      "scope_and_credit": "Conjecture 2 and Eqs. (24), (26), arXiv:2202.11520v2, p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero matrix is allowed by the upper bound, where it gives equality 0 = 0.",
+      "clause": "complex-matrices-and-trace",
+      "conclusion": "The universal bound uses the trace implication, and the existential attainment clause repeats the same condition.",
+      "definitions": "Fin n indexes the n rows and columns. Matrix.trace sums the diagonal in ℂ.",
+      "dependencies": "Mathlib supplies matrix trace over finite types.",
+      "hypotheses": "The inclusive disjunction permits one or both traces to vanish. Transposing and reversing the factors exchanges the two cases and keeps the norm.",
+      "nonvacuity": "For n ≥ 2, E₁₂ has trace zero and E₁₁ has nonzero trace, so the one-sided condition admits nonzero pairs in addition to doubly traceless pairs.",
+      "quantifiers": "For each n and q the bound covers all same-size complex square matrix pairs that meet the trace condition.",
+      "scope_and_credit": "Case 2 on p. 3 and Conjecture 2 on p. 13 both allow one traceless matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = 0 the operation gives AB, and at q = −1 it gives AB + BA.",
+      "clause": "commutator-and-norm",
+      "conclusion": "The squared Frobenius norm is used on the commutator and on both input matrices.",
+      "definitions": "Matrix multiplication has the order AB − qBA with the real scalar cast into ℂ. Complex.normSq gives |aᵢⱼ|² and the two finite sums give the squared Frobenius norm.",
+      "dependencies": "Mathlib supplies complex normSq, matrix multiplication, scalar action and finite sums.",
+      "hypotheses": "Neither normality nor Hermitian symmetry is assumed.",
+      "nonvacuity": "For any n ≥ 2, a matrix unit has squared Frobenius norm 1.",
+      "quantifiers": "The definitions apply to each same-size complex matrix pair and each real q.",
+      "scope_and_credit": "Equation (2) on p. 2 and Notation on pp. 4–5 give the definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Where the two branches intersect their common value is used. At n = 3, q = −1 both branches equal 2.",
+      "clause": "dimension-dependent-coefficient",
+      "conclusion": "The same coefficient occurs in the upper bound and in the equality clause.",
+      "definitions": "Lean uses real arithmetic throughout g, including n − 1, and max selects the larger of g(n)(1 − q)² and 1 + q².",
+      "dependencies": "Mathlib supplies real division, power and max.",
+      "hypotheses": "The denominator n(n − 1) is positive for n ≥ 2.",
+      "nonvacuity": "The coefficient is everywhere positive on the parameter domain since 1 + q² ≥ 1.",
+      "quantifiers": "For each admissible n, q the coefficient is computed from two explicit real-valued functions.",
+      "scope_and_credit": "Equations (24) and (26) give precisely these two branches.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the bound follows from Proposition 3 and transposition. At q = 0 submultiplicativity gives the asserted bound.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The direction is ≤ in both the manuscript and Lean. The fixed TrureTuring counterexample violates this clause.",
+      "definitions": "The left side is squared Frobenius norm of AB − qBA. The right side is C(n,q) times the product of the squared Frobenius norms.",
+      "dependencies": "The target depends on Mathlib. The disproof uses the fixed TrureTuring result in QDeformedCommutatorNegativeQRefutation.",
+      "hypotheses": "The matrix hypotheses are exactly the dimension and trace constraints.",
+      "nonvacuity": "At n = 3 and q = −1, A = diag(2,−1,−1) and B = E₁₁ are admissible and the sides are 16 and 12.",
+      "quantifiers": "The inequality is asserted universally over all admissible pairs for each n and q.",
+      "scope_and_credit": "Equation (26) in the original paper states this upper bound. TrureTuring formalizes its refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the two branches tie, either equality example applies.",
+      "clause": "sharpness-and-attainment",
+      "conclusion": "Lean pairs the universal upper bound with the exact equality at C(n,q).",
+      "definitions": "In conjunction with the upper bound, attainment is equivalent to C(n,q) equaling the ratio supremum of Eq. (4) on admissible pairs. Separate normalization onto unit spheres preserves the trace condition and ratio. Its domain there is a nonempty compact set and the ratio is continuous.",
+      "dependencies": "The target directly uses nonzero witnesses and real equality. The supremum interpretation follows from finite-dimensional compactness, and the examples also give the attainment clause by calculation.",
+      "hypotheses": "The two matrices are both nonzero, so their squared norm product is positive. The same trace disjunction applies.",
+      "nonvacuity": "The family A = B = diag(n−1,−1,…,−1) realizes the first branch. The family A = diag(1,−q,0,…,0), B = E₁₂ realizes the second branch. Using a pair for the larger branch gives attainment for every admissible n and q.",
+      "quantifiers": "For each admissible n and q, an admissible pair of nonzero matrices must attain equality.",
+      "scope_and_credit": "The authors call the bound sharp in Conjecture 2 and specify the ratio in Eq. (4). Their examples are Eq. (23) and the proof of Proposition 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e7eced2754fdbcc823e6761e3a65baad424e4413f76577905dfa255cf490ad00",
+  "repository": "lean4human/L4H-20261209-022557-1420-ChruscinskiNonpositiveQSharpFrobeniusBound",
+  "reviewer_operation": "site-review-sElwLZf6pj3ohVTjS1bFUsUO0SrIE_WCufZ7HHfQVP8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the paper at arXiv:2202.11520v2, the bilingual preparation, the frozen manuscript and the actual proposition at the review coordinates. All preserve Eq. (26), the coefficient of Eq. (24), the complex matrix domain, the nonpositive real parameter and the inclusive disjunction on traces. The compact unit-norm domain or the explicit branch witnesses justify the chosen encoding of sharpness. The fixed upstream counterexample proves the negation of the universal inequality, which is sufficient to refute the entire conjunction in Lean.",
+  "source_digest": "49565ff36166020d36f1ad16264a0f55db253eaf009663a632c58f13aca6523c",
+  "target_id": "proposition"
+}
