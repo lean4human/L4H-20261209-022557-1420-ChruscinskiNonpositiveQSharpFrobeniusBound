@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 2$ and every real $q\\le 0$",
+      "id": "dimension-and-parameter",
+      "lean_fragment": "∀ (n : ℕ), 2 ≤ n → ∀ (q : ℝ), q ≤ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all $A,B\\in M_n(\\mathbb C)$ with $\\operatorname{tr} A=0$ or $\\operatorname{tr} B=0$",
+      "id": "complex-matrices-and-trace",
+      "lean_fragment": "∀ A B : Matrix (Fin n) (Fin n) ℂ, (Matrix.trace A = 0 ∨ Matrix.trace B = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$[A,B]_q=AB-qBA$, and $\\|A\\|_F^2=\\operatorname{tr}(AA^\\dagger)=\\sum_{i,j=1}^n|a_{ij}|^2$",
+      "id": "commutator-and-norm",
+      "lean_fragment": "A * B - (q : ℂ) • (B * A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C(n,q)&=\\max\\{g(n)(1-q)^2,\\ 1+q^2\\}.",
+      "id": "dimension-dependent-coefficient",
+      "lean_fragment": "let g := ((n : ℝ) ^ 2 - 3 * n + 3) / (n * (n - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\|[A,B]_q\\|_F^2\\le C(n,q)\\|A\\|_F^2\\|B\\|_F^2.",
+      "id": "universal-upper-bound",
+      "lean_fragment": "frobeniusSq (qDeformedCommutator q A B) ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is such a pair attaining equality for each $n,q$",
+      "id": "sharpness-and-attainment",
+      "lean_fragment": "A ≠ 0 ∧ B ≠ 0 ∧ (Matrix.trace A = 0 ∨ Matrix.trace B = 0) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d0cadb6e586c6fecfc129effd54a9142db816260",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the proposed inequality and its attainment for every admissible n and q. A formal counterexample to the universal inequality therefore settles the proposition.",
+      "credit": "Dariusz Chruściński, Gen Kimura, Hiromichi Ohno and Tanmay Singal state Conjecture 2 in arXiv:2202.11520v2, p. 13, Eqs. (24) and (26). Their Proposition 3 proves the two-dimensional case. TrureTuring formalizes the counterexample at n = 3, q = −1 in QDeformedCommutatorNegativeQRefutation.result at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2.",
+      "motivation": "The conjecture asks how requiring at least one trace to vanish changes the optimal Frobenius estimate for a nonpositive deformation parameter, including the anticommutator at q = −1.",
+      "statement": "Is the following assertion of Conjecture 2 true? For every integer $n\\ge 2$ and every real $q\\le 0$, set\n\n$$\n\\begin{aligned}\ng(n)&=\\frac{n^2-3n+3}{n(n-1)},\\\\\nC(n,q)&=\\max\\{g(n)(1-q)^2,\\ 1+q^2\\}.\n\\end{aligned}\n$$\n\nFor all $A,B\\in M_n(\\mathbb C)$ with $\\operatorname{tr} A=0$ or $\\operatorname{tr} B=0$, one has\n\n$$\n\\|[A,B]_q\\|_F^2\\le C(n,q)\\|A\\|_F^2\\|B\\|_F^2.\n$$\n\nThe bound is sharp for every such $n,q$, meaning that its coefficient is the supremum of $\\|[A,B]_q\\|_F^2/(\\|A\\|_F^2\\|B\\|_F^2)$ over the admissible pairs with $A\\ne 0$ and $B\\ne 0$. Equivalently, there is such a pair attaining equality for each $n,q$, since the ratio is continuous on the compact domain of admissible unit-norm pairs.",
+      "title": "Chruściński–Kimura–Ohno–Singal Conjecture 2 on the sharp Frobenius bound for q ≤ 0"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留每组容许维数和参数下的普遍上界与非零取等矩阵对。普遍上界的形式化反例足以否证完整命题。",
+      "credit": "Dariusz Chruściński、Gen Kimura、Hiromichi Ohno 和 Tanmay Singal 在 arXiv:2202.11520v2 第 13 页的式 (24)、(26) 提出猜想 2，并在命题 3 证明二维情形。TrureTuring 在固定提交 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 的 QDeformedCommutatorNegativeQRefutation.result 形式化了 n = 3、q = −1 的反例。",
+      "motivation": "猜想考察参数非正时，至少一方无迹的条件如何改变变形交换子的最优 Frobenius 界，其中 q = −1 对应反交换子。",
+      "statement": "猜想 2 的下述断言是否成立？对每个整数 $n\\ge 2$ 及每个实数 $q\\le 0$，令\n\n$$\n\\begin{aligned}\ng(n)&=\\frac{n^2-3n+3}{n(n-1)},\\\\\nC(n,q)&=\\max\\{g(n)(1-q)^2,\\ 1+q^2\\}.\n\\end{aligned}\n$$\n\n对所有满足 $\\operatorname{tr} A=0$ 或 $\\operatorname{tr} B=0$ 的 $A,B\\in M_n(\\mathbb C)$，都有\n\n$$\n\\|[A,B]_q\\|_F^2\\le C(n,q)\\|A\\|_F^2\\|B\\|_F^2.\n$$\n\n对每组这样的 $n,q$，此界都是最优的，即系数等于比值 $\\|[A,B]_q\\|_F^2/(\\|A\\|_F^2\\|B\\|_F^2)$ 在满足迹条件且 $A\\ne 0$、$B\\ne 0$ 的矩阵对上的上确界。由于该比值在满足迹条件的单位范数矩阵对构成的紧集上连续，最优性等价于每组 $n,q$ 都有这样的矩阵对取到等号。",
+      "title": "Chruściński 等人关于非正 q 的变形交换子最优 Frobenius 界的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-022557-1420-ChruscinskiNonpositiveQSharpFrobeniusBound",
+  "review_scope": {
+    "boundary_cases": "At n = 2 Proposition 3 applies. At q = 0 the coefficient is 1 and the norm inequality follows from submultiplicativity. The q = −1 anticommutator belongs to the scope. The expression g(n) requires n ≥ 2.",
+    "correspondence": {
+      "conclusion": "The proposed coefficient gives a universal upper bound and is attained by nonzero admissible matrices for each n and q.",
+      "correspondence": "The Lean statement directly expresses Eq. (26) with the same quantifiers. With the upper bound, attainment encodes the optimum in Eq. (4) by normalization and compactness.",
+      "definitions": "The matrix operations, scalar embedding, squared Frobenius norm and coefficient max{g(n)(1 − q)², 1 + q²} match the paper.",
+      "hypotheses": "The matrices are square and complex of the same dimension n ≥ 2. The real parameter q satisfies q ≤ 0. At least one matrix has zero trace.",
+      "reviewer": "site-review-sElwLZf6pj3ohVTjS1bFUsUO0SrIE_WCufZ7HHfQVP8",
+      "scope": "The frozen source records the nonpositive-q traceless conjecture as posed in v2. The positive-q traceless conjecture and the unrestricted positive-q optimum in the same paper have different parameter or matrix domains.",
+      "source_statement": "ArXiv:2202.11520v2, §3, p. 13, Conjecture 2 and Eqs. (24), (26). Equations (2)–(4) on p. 2 define the commutator and the optimal coefficient."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite complex matrices and real arithmetic. The proof adapter imports the fixed TrureTuring counterexample module. The target itself only imports Mathlib.",
+    "domains": "Natural n with n ≥ 2, real q with q ≤ 0, and two matrices over ℂ with both index types Fin n.",
+    "nonvacuity": "Matrix units give nonzero admissible pairs for every n ≥ 2. One equality pair for each branch of the coefficient appears in Eq. (23) and the proof of Proposition 1.",
+    "preparer": "site-publication-d0cadb6e586c6fecfc129effd54a9142db816260",
+    "reviewer": "site-review-sElwLZf6pj3ohVTjS1bFUsUO0SrIE_WCufZ7HHfQVP8",
+    "source_sha256": "49565ff36166020d36f1ad16264a0f55db253eaf009663a632c58f13aca6523c",
+    "target_digest": "620ecff68e809fc412b4dc4d87047c360e9940b6930a088b76dff1935da89d9d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dariusz Chruściński",
+      "Gen Kimura",
+      "Hiromichi Ohno",
+      "Tanmay Singal"
+    ],
+    "locator": "arXiv:2202.11520v2, §3, p. 13, Conjecture 2, equations (24) and (26). The commutator and sharpness convention are in §1, p. 2, equations (2)–(4).",
+    "path": "README.md",
+    "prior_credit": "The four original authors prove the sharp coefficient for n = 2 for every real q in Proposition 3 and give the diagonal family attaining the first term of the proposed maximum in equations (23)–(24). The example in Proposition 1 has a traceless second matrix and attains the second term by direct evaluation for q ≤ 0. TrureTuring formalizes an exact n = 3, q = −1 counterexample to the universal upper bound in QDeformedCommutatorNegativeQRefutation.result at the cited revision.",
+    "revision": "d0cadb6e586c6fecfc129effd54a9142db816260",
+    "sha256": "49565ff36166020d36f1ad16264a0f55db253eaf009663a632c58f13aca6523c"
+  },
+  "source_digest": "49565ff36166020d36f1ad16264a0f55db253eaf009663a632c58f13aca6523c",
+  "sources": {
+    "README.md": {
+      "sha256": "49565ff36166020d36f1ad16264a0f55db253eaf009663a632c58f13aca6523c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\n/-- The squared Frobenius norm of a complex square matrix. -/\nnoncomputable def frobeniusSq {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  ∑ i, ∑ j, Complex.normSq (A i j)\n\n/-- The deformed commutator in equation (2). -/\nnoncomputable def qDeformedCommutator {n : ℕ} (q : ℝ)\n    (A B : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  A * B - (q : ℂ) • (B * A)\n\n/-- The proposed coefficient in equations (24) and (26), for n at least two. -/\nnoncomputable def conjectureTwoCoefficient (n : ℕ) (q : ℝ) : ℝ :=\n  let g := ((n : ℝ) ^ 2 - 3 * n + 3) / (n * (n - 1))\n  max (g * (1 - q) ^ 2) (1 + q ^ 2)\n\n/-- Conjecture 2, including the upper bound and its attainment by a nonzero pair. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ (q : ℝ), q ≤ 0 →\n    (∀ A B : Matrix (Fin n) (Fin n) ℂ, (Matrix.trace A = 0 ∨ Matrix.trace B = 0) →\n      frobeniusSq (qDeformedCommutator q A B) ≤\n        conjectureTwoCoefficient n q * frobeniusSq A * frobeniusSq B) ∧\n    (∃ A B : Matrix (Fin n) (Fin n) ℂ,\n      A ≠ 0 ∧ B ≠ 0 ∧ (Matrix.trace A = 0 ∨ Matrix.trace B = 0) ∧\n      frobeniusSq (qDeformedCommutator q A B) =\n        conjectureTwoCoefficient n q * frobeniusSq A * frobeniusSq B)\n",
+    "state": "preparing",
+    "target_digest": "620ecff68e809fc412b4dc4d87047c360e9940b6930a088b76dff1935da89d9d"
+  },
+  "target_id": "proposition"
+}
