@@ -24,6 +24,30 @@
           "value": "这条猜想给出了至少一个矩阵的迹为零时，变形交换子相对于两矩阵 Frobenius 范数乘积的候选最优估计。该系数依赖矩阵维数，并涵盖 $q=-1$ 的反交换子。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 2 Proposition 3 applies. At q = 0 the coefficient is 1 and the norm inequality follows from submultiplicativity. The q = −1 anticommutator belongs to the scope. The expression g(n) requires n ≥ 2.",
+        "correspondence": {
+          "conclusion": "The proposed coefficient gives a universal upper bound and is attained by nonzero admissible matrices for each n and q.",
+          "correspondence": "The Lean statement directly expresses Eq. (26) with the same quantifiers. With the upper bound, attainment encodes the optimum in Eq. (4) by normalization and compactness.",
+          "definitions": "The matrix operations, scalar embedding, squared Frobenius norm and coefficient max{g(n)(1 − q)², 1 + q²} match the paper.",
+          "hypotheses": "The matrices are square and complex of the same dimension n ≥ 2. The real parameter q satisfies q ≤ 0. At least one matrix has zero trace.",
+          "reviewer": "site-review-sElwLZf6pj3ohVTjS1bFUsUO0SrIE_WCufZ7HHfQVP8",
+          "scope": "The frozen source records the nonpositive-q traceless conjecture as posed in v2. The positive-q traceless conjecture and the unrestricted positive-q optimum in the same paper have different parameter or matrix domains.",
+          "source_statement": "ArXiv:2202.11520v2, §3, p. 13, Conjecture 2 and Eqs. (24), (26). Equations (2)–(4) on p. 2 define the commutator and the optimal coefficient."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite complex matrices and real arithmetic. The proof adapter imports the fixed TrureTuring counterexample module. The target itself only imports Mathlib.",
+        "domains": "Natural n with n ≥ 2, real q with q ≤ 0, and two matrices over ℂ with both index types Fin n.",
+        "evidence": {
+          "audit_sha256": "06e51c6091a8caf1896b5b56da1712aff00aeba1a162da1fb4275a4d3c316c94",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e7eced2754fdbcc823e6761e3a65baad424e4413f76577905dfa255cf490ad00"
+        },
+        "nonvacuity": "Matrix units give nonzero admissible pairs for every n ≥ 2. One equality pair for each branch of the coefficient appears in Eq. (23) and the proof of Proposition 1.",
+        "preparer": "site-publication-d0cadb6e586c6fecfc129effd54a9142db816260",
+        "reviewer": "site-review-sElwLZf6pj3ohVTjS1bFUsUO0SrIE_WCufZ7HHfQVP8",
+        "source_sha256": "49565ff36166020d36f1ad16264a0f55db253eaf009663a632c58f13aca6523c",
+        "target_digest": "620ecff68e809fc412b4dc4d87047c360e9940b6930a088b76dff1935da89d9d"
+      },
       "source": {
         "authors": [
           "Dariusz Chruściński",
@@ -37,7 +61,7 @@
         "revision": "d0cadb6e586c6fecfc129effd54a9142db816260",
         "sha256": "49565ff36166020d36f1ad16264a0f55db253eaf009663a632c58f13aca6523c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "620ecff68e809fc412b4dc4d87047c360e9940b6930a088b76dff1935da89d9d"
     }
   }
